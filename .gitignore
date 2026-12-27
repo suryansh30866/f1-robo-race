@@ -1,0 +1,9 @@
+.env
+.env.*
+.firebase/
+.firebase-debug.log
+firebase-debug.log
+firebase-debug.*.log
+*.log
+.DS_Store
+Thumbs.db

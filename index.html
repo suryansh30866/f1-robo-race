@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="Live robot racing standings and timing.">
+  <title>Robo Race — Grand Prix Live Timing</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="public-page">
+  <header class="race-header">
+    <div class="race-header-inner">
+      <a class="race-brand" href="./index.html" aria-label="Robo Race home">
+        <span class="brand-mark">RR</span>
+        <span class="brand-copy"><small>ROBO</small><strong>GRAND PRIX</strong></span>
+      </a>
+      <div class="connection-pill"><span class="connection-dot" id="connection-dot"></span><span id="connection-label">CONNECTING</span></div>
+      <a class="race-control-link" href="./admin9235.html">RACE CONTROL <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="race-layout">
+    <section class="race-hero" aria-labelledby="race-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> ROBOT RACING / LIVE TIMING</p>
+        <h1 id="race-title">ROBO<span>RACE</span></h1>
+        <div class="hero-meta"><span id="race-round">RACE 01</span><i></i><span>LIVE CLASSIFICATION</span></div>
+      </div>
+      <div class="session-card">
+        <span class="session-label">SESSION STATUS</span>
+        <strong id="race-status">READY</strong>
+        <span class="session-update">LAST UPDATE <b id="updated-at">—</b></span>
+      </div>
+      <div class="hero-number" aria-hidden="true">01</div>
+    </section>
+
+    <div class="track-divider" aria-hidden="true"><span>START</span><div class="track-line"></div><span>FINISH</span></div>
+
+    <section class="podium-section" aria-labelledby="podium-title">
+      <div class="section-heading"><div><span class="section-kicker">THE FRONT RUNNERS</span><h2 id="podium-title">PODIUM</h2></div><span class="section-side-note">TOP 3 / LIVE ORDER</span></div>
+      <div class="podium-grid" id="podium">
+        <article class="podium-card podium-second"><span class="podium-rank">P2</span><span class="podium-team">WAITING FOR GRID</span><span class="podium-time">—</span></article>
+        <article class="podium-card podium-first"><span class="podium-rank">P1</span><span class="podium-team">WAITING FOR GRID</span><span class="podium-time">—</span></article>
+        <article class="podium-card podium-third"><span class="podium-rank">P3</span><span class="podium-team">WAITING FOR GRID</span><span class="podium-time">—</span></article>
+      </div>
+    </section>
+
+    <section class="standings-section" aria-labelledby="standings-title">
+      <div class="section-heading standings-heading"><div><span class="section-kicker">OFFICIAL CLASSIFICATION</span><h2 id="standings-title">RACE STANDINGS</h2></div><span class="team-count" id="team-count">0 TEAMS</span></div>
+      <div class="table-wrap">
+        <table class="standings-table">
+          <thead><tr><th scope="col">POS</th><th scope="col">TEAM</th><th scope="col">LAPS</th><th scope="col">RACE TIME</th><th scope="col">GAP</th></tr></thead>
+          <tbody id="standings-body"><tr class="empty-row"><td colspan="5"><span class="empty-flag" aria-hidden="true">▧</span>Starting grid will appear here when the race teams are saved.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="screen-note"><span class="live-pulse"></span> Timing and position changes update live from race control.</p>
+    </section>
+  </main>
+
+  <footer class="race-footer"><span>ROBO RACE / GRAND PRIX</span><span>BUILT FOR THE GRID</span></footer>
+
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script src="./firebase-client.js"></script>
+  <script src="./race.js"></script>
+</body>
+</html>

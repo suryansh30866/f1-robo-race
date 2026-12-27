@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <title>Race Control — Robo Race</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="admin-page">
+  <header class="race-header">
+    <div class="race-header-inner">
+      <a class="race-brand" href="./index.html" aria-label="Robo Race home">
+        <span class="brand-mark">RR</span>
+        <span class="brand-copy"><small>ROBO</small><strong>GRAND PRIX</strong></span>
+      </a>
+      <a class="race-control-link" href="./index.html">VIEW LIVE GRID <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="admin-layout">
+    <section class="auth-card" id="login-panel">
+      <div class="admin-kicker"><span class="eyebrow-line"></span> PRIVATE RACE CONTROL</div>
+      <h1>ADMIN<span>9235</span></h1>
+      <p class="auth-intro">Sign in to set the grid and publish live race timing.</p>
+      <form id="login-form" class="login-form">
+        <label for="admin-id">ADMIN ID</label>
+        <input id="admin-id" name="admin-id" type="text" placeholder="batman" autocomplete="username" required>
+        <label for="admin-password">PASSWORD</label>
+        <input id="admin-password" name="admin-password" type="password" placeholder="Firebase password" autocomplete="current-password" required>
+        <button class="button button-primary full-button" id="login-button" type="submit">ENTER RACE CONTROL <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="form-message" id="login-message" aria-live="polite">Sign in with the configured Firebase race-control account.</p>
+    </section>
+
+    <section class="race-control" id="control-panel" hidden>
+      <div class="control-topbar">
+        <div><span class="section-kicker">ROBO RACE / OPERATIONS</span><h1>RACE CONTROL</h1></div>
+        <div class="control-top-actions"><span class="connection-pill"><span class="connection-dot" id="admin-connection-dot"></span><span id="admin-connection">CONNECTING</span></span><button class="button button-quiet" id="sign-out-button" type="button">SIGN OUT</button></div>
+      </div>
+
+      <div class="admin-grid">
+        <section class="control-card grid-card">
+          <div class="card-heading"><div><span class="section-kicker">01 / STARTING GRID</span><h2>ENTER TEAM NAMES</h2></div><span class="card-index">10—14</span></div>
+          <p class="card-help">Enter one bot or team name per line. The full names appear on the live screen. Saving a new grid resets race timings.</p>
+          <form id="grid-form">
+            <label class="sr-only" for="team-names">Team names, one per line</label>
+            <textarea id="team-names" rows="12" maxlength="699" placeholder="Apex Robotics&#10;Velocity Bots&#10;..." spellcheck="false"></textarea>
+            <div class="grid-form-footer"><span id="grid-count">0 / 14 TEAMS</span><button class="button button-primary" type="submit">SAVE STARTING GRID <span aria-hidden="true">→</span></button></div>
+          </form>
+          <p class="form-message" id="grid-message" aria-live="polite"></p>
+        </section>
+
+        <section class="control-card session-card-admin">
+          <div class="card-heading"><div><span class="section-kicker">02 / RACE SESSION</span><h2>SESSION CONTROL</h2></div><span class="session-light" id="session-light"></span></div>
+          <div class="session-readout"><span>STATUS</span><strong id="admin-race-status">READY</strong></div>
+          <div class="session-actions"><button class="button button-primary" id="start-race" type="button" disabled>START RACE</button><button class="button button-outline" id="finish-race" type="button" disabled>FINISH</button></div>
+          <button class="button button-danger" id="reset-timings" type="button" disabled>RESET ALL TIMINGS</button>
+          <p class="form-message" id="race-message" aria-live="polite">Save 10–14 teams to enable race timing.</p>
+        </section>
+      </div>
+
+      <section class="control-card timing-card">
+        <div class="card-heading"><div><span class="section-kicker">03 / LIVE TELEMETRY</span><h2>TEAM TIMING</h2></div><span class="timing-hint">Positions recalculate after every update</span></div>
+        <div class="timing-empty" id="timing-empty">Save the starting grid to open timing controls.</div>
+        <div class="timing-list" id="timing-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="race-footer"><span>ROBO RACE / RACE CONTROL 9235</span><span>LIVE TIMING DESK</span></footer>
+
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script src="./firebase-client.js"></script>
+  <script src="./race-admin.js"></script>
+</body>
+</html>
